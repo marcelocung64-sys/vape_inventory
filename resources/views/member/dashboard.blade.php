@@ -14,6 +14,9 @@
                 <h1 class="text-2xl font-bold text-gray-800">Member Dashboard</h1>
                 <div class="flex items-center gap-4">
                     <span class="text-gray-600">Welcome, {{ $user->username }}</span>
+                    <a href="{{ route('user.change-password.form') }}" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+                        Change Password
+                    </a>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
                         <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">

@@ -55,6 +55,13 @@ Sistem Inventory & Member untuk Vape Shop yang dapat diakses dari handphone, tab
 - Assign stores untuk Level 2 dan 3
 - Set permissions untuk Manager
 
+### 4. Change Password
+- Halaman khusus untuk Admin (Level 1) dan Member (Level 4)
+- Form berisi Current, New, dan Confirm Password dengan validasi TailwindCSS
+- Endpoint `POST /user/change-password` dengan proteksi middleware
+- Response sukses: `"Password berhasil diubah."`
+- Response error mengikuti requirement (`403` untuk level 2 & 3)
+
 ## Instalasi
 
 ### 1. Clone Repository
@@ -133,6 +140,26 @@ php artisan serve
 ```
 
 Akses aplikasi di: `http://localhost:8000`
+
+### 9. Change Password Endpoint
+```http
+GET  /user/change-password   # Form change password (Level 1 & 4 saja)
+POST /user/change-password   # Ganti password
+```
+
+Body (POST):
+```json
+{
+  "current_password": "********",
+  "new_password": "********",
+  "new_password_confirmation": "********"
+}
+```
+
+Possible responses:
+- `200 OK` + `"Password berhasil diubah."`
+- `403 Forbidden` + `"Anda tidak memiliki akses untuk mengganti password."`
+- `422 Unprocessable Content` + detail validasi (current salah, confirm mismatch, dll)
 
 ## Struktur Database
 
