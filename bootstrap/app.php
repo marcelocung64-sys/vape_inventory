@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\CheckRole::class,
             'block.member' => \App\Http\Middleware\BlockMemberFromInventory::class,
             'redirect.role' => \App\Http\Middleware\RedirectBasedOnRole::class,
+            'can.change.password' => \App\Http\Middleware\EnsureCanChangePassword::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

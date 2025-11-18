@@ -19,6 +19,11 @@
                             ({{ $user->role_level == 1 ? 'Company' : ($user->role_level == 2 ? 'Manager' : 'Vaporista') }})
                         </span>
                     </span>
+                    @if($user->role_level == 1)
+                    <a href="{{ route('user.change-password.form') }}" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+                        Change Password
+                    </a>
+                    @endif
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
                         <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">

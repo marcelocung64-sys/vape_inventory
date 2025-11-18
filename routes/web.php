@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\MemberController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\RoleManagementController;
+use App\Http\Controllers\UserPasswordController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -30,4 +31,10 @@ Route::middleware(['auth', 'block.member'])->prefix('inventory')->name('inventor
 Route::middleware(['auth', 'role:1'])->prefix('role')->name('role.')->group(function () {
     Route::get('/create-account', [RoleManagementController::class, 'createAccountForm'])->name('create-account-form');
     Route::post('/create-account', [RoleManagementController::class, 'createAccount'])->name('create-account');
+});
+
+// Change password routes (Level 1 & 4 only)
+Route::middleware(['auth', 'can.change.password'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/change-password', [UserPasswordController::class, 'show'])->name('change-password.form');
+    Route::post('/change-password', [UserPasswordController::class, 'update'])->name('change-password');
 });
